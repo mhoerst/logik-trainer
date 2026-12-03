@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Logik-Trainer</title>
+<meta name="description" content="Logik-Trainer für den LMU-MCMP-Master: Aussagenlogik, Fitch-Beweise mit Regelprüfer, Prädikatenlogik mit Gegenmodellen, Freges Begriffsschrift, Metatheorie.">
+<meta name="theme-color" content="#1f3a8a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header class="top">
+  <a href="#/" class="brand"><img src="icons/icon.svg" alt="" width="28" height="28"> Logik-Trainer</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Menü" aria-expanded="false">☰</button>
+  <nav id="nav">
+    <a href="#/" data-r="">Start</a>
+    <a href="#/aussagenlogik" data-r="aussagenlogik">Aussagenlogik</a>
+    <a href="#/beweise" data-r="beweise">Beweise</a>
+    <a href="#/praedikatenlogik" data-r="praedikatenlogik">Prädikatenlogik</a>
+    <a href="#/frege" data-r="frege">Begriffsschrift</a>
+    <a href="#/metatheorie" data-r="metatheorie">Metatheorie</a>
+    <a href="#/aufgaben" data-r="aufgaben">Aufgaben</a>
+    <a href="#/hilfe" data-r="hilfe">Hilfe</a>
+  </nav>
+</header>
+<main id="app" tabindex="-1"><p class="muted">Lädt …</p></main>
+<footer class="foot">Logik-Trainer · offline nutzbar · Regelsystem nach <em>forall x: Calgary</em> (CC BY 4.0) · Daten bleiben auf deinem Gerät</footer>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
