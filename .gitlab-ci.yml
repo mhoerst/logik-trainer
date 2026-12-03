@@ -1,0 +1,28 @@
+# Logik-Trainer – Unit-Tests (Regelprüfer, Logikkern, Aufgabenlösungen) und Veröffentlichung auf GitLab Pages.
+stages: [test, deploy]
+
+default:
+  image: node:22-alpine
+
+test:
+  stage: test
+  script:
+    - node --version
+    - npm test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+pages:
+  stage: deploy
+  needs: [test]
+  script:
+    - mkdir -p public
+    - cp -r index.html sw.js manifest.webmanifest src icons public/
+    - cp README.md public/README.md
+    - ls -laR public | head -60
+  artifacts:
+    paths: [public]
+    expire_in: 1 week
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
